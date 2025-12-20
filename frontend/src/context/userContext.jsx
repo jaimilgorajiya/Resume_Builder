@@ -12,9 +12,9 @@ const UserProvider = ({children}) => {
     const [loading , setLoading] = useState(true);
 
     useEffect(() => {
-        if(user) return 
+        // ✅ Skip if user already loaded or no token
         const accessToken = localStorage.getItem('token')
-        if(!accessToken){
+        if(user || !accessToken){
             setLoading(false)
             return;
         }
@@ -31,7 +31,8 @@ const UserProvider = ({children}) => {
             }
         };
         fetchUser()
-    },[]);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    },[]);  // ✅ Keep empty to run only once on mount
 
     const updateUser = (userData) => {
         setUser(userData)

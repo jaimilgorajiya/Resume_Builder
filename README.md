@@ -76,7 +76,7 @@ echo "PORT=4000" >> .env
 # Start the server
 npm start
 # or for development with auto-reload
-nodemon server.js
+npm run dev
 ```
 
 ### Frontend Setup

@@ -3,9 +3,9 @@ import { UserContext } from "../context/userContext";
 import { useNavigate } from "react-router-dom";
 import axiosInstance from "../utils/axiosInstance";
 import { API_PATHS } from "../utils/apiPaths";
-import { Mail, Lock, Eye, EyeOff } from "lucide-react";
+import { Mail, Lock, Eye, EyeOff, Info } from "lucide-react";
 
-const Login = ({ setCurrentPage }) => {
+const Login = ({ setCurrentPage, message }) => {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [showPassword, setShowPassword] = useState(false);
@@ -58,6 +58,14 @@ const Login = ({ setCurrentPage }) => {
           Sign in to continue building amazing resumes
         </p>
       </div>
+
+      {/* Info Message - shown when redirected from templates */}
+      {message && (
+        <div className="mb-6 bg-violet-50 border border-violet-200 text-violet-700 px-4 py-3 rounded-xl text-sm flex items-start gap-3">
+          <Info size={18} className="flex-shrink-0 mt-0.5" />
+          <span>{message}</span>
+        </div>
+      )}
 
       {/* Form */}
       <form onSubmit={handleLogin} className="space-y-5">

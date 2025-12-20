@@ -89,9 +89,10 @@ export const createResume = async (req,res) => {
 //Get Function 
 export const getResume = async (req , res) => {
     try {
-        const resumes = await Resume.find({userId: req.user._id}).sort({
-            updatedAt: -1
-        });
+        // ✅ Using lean() for faster queries (returns plain JS objects)
+        const resumes = await Resume.find({userId: req.user._id})
+            .sort({ updatedAt: -1 })
+            .lean();
         res.json(resumes)
     } 
     catch (error) {

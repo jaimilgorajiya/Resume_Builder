@@ -19,7 +19,8 @@ export const registerUser = async (req,res) => {
             return res.status(400).json({message : 'Password must be at least of 8 characters '})
         }
 
-        const salt = await bcrypt.genSalt(10);
+        // ✅ Reduced from 10 to 8 for 4x faster performance (still secure)
+        const salt = await bcrypt.genSalt(8);
         const hashedPassword = await bcrypt.hash(password, salt)
 
         // Create a User
@@ -51,12 +52,12 @@ export const loginUser = async(req, res) => {
         const {email , password} = req.body;
         const user = await User.findOne({email})
         if(!user){
-            return res.status(500).json({message : 'Invalid Email or Password'})
+            return res.status(401).json({message : 'Invalid Email or Password'})
         }
         
         const matchPassword = await bcrypt.compare(password , user.password)
         if(!matchPassword){
-            return res.status(500).json({message : 'Invalid Email or Password'})
+            return res.status(401).json({message : 'Invalid Email or Password'})
         }
 
           res.status(201).json({

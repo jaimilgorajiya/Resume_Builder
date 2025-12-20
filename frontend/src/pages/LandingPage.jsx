@@ -1,8 +1,8 @@
-import React, { useState, useContext } from 'react';
+import React, { useState, useContext, useEffect } from 'react';
 import { ArrowRight, LayoutTemplate, Menu, X, Zap, Download } from 'lucide-react';
 import { landingPageStyles } from '../assets/dummystyle';
 import { UserContext } from '../context/userContext.jsx';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate, useLocation } from 'react-router-dom';
 import { ProfileInfoCard } from '../components/card.jsx';
 import Modal from '../components/Modal.jsx';
 import Login from '../components/Login.jsx';
@@ -11,9 +11,17 @@ import Signup from '../components/Signup.jsx';
 const LandingPage = () => {
     const { user } = useContext(UserContext);
     const navigate = useNavigate();
+    const location = useLocation();
     const [openAuthModel, setOpenAuthModel] = useState(false);
     const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
     const [currentPage, setCurrentPage] = useState('login');
+    
+    // ✅ Auto-open login modal when redirected from templates page
+    useEffect(() => {
+        if (location.state?.openAuth && !user) {
+            setOpenAuthModel(true);
+        }
+    }, [location.state, user]);
     
     const handleCTA = () => {
         if (!user) {
@@ -257,7 +265,7 @@ const LandingPage = () => {
                 <div className={landingPageStyles.footerContainer}>
                     <p className={landingPageStyles.footerText}>
                         © 2025 ResuMyze. Crafted with <span className={landingPageStyles.footerHeart}>❤️</span> by{' '}                    
-                        <a href="https://www.linkedin.com/in/jaimilgorajiya/" target='_blank' rel="noreferrer" className={landingPageStyles.footerLink}>
+                        <a href="https://github.com/jaimilgorajiya" target='_blank' rel="noreferrer" className={landingPageStyles.footerLink}>
                             Jaimil Gorajiya
                         </a>
                     </p>
@@ -270,7 +278,12 @@ const LandingPage = () => {
                 setCurrentPage('login');
             }} hideHeader>
                 <div>
-                    {currentPage === 'login' && <Login setCurrentPage={setCurrentPage}/>}
+                    {currentPage === 'login' && (
+                        <Login 
+                            setCurrentPage={setCurrentPage}
+                            message={location.state?.openAuth ? "Please sign in to use this template and start building your resume." : null}
+                        />
+                    )}
                     {currentPage === 'signup' && <Signup setCurrentPage={setCurrentPage}/>}
                 </div>
             </Modal>

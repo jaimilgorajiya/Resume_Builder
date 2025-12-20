@@ -3,7 +3,7 @@ import { BASE_URL } from "./apiPaths";
 
 const axiosInstance = axios.create({
     baseURL : BASE_URL,
-    timeout: 10000,
+    timeout: 30000,  // ✅ Increased from 10s to 30s for better reliability
     headers: {
         'Content-Type' : 'application/json',
         Accept: 'application/json',
@@ -31,7 +31,7 @@ axiosInstance.interceptors.response.use(
     },
     (error) => {
         if(error.response){
-            if(error.response.status === 401){
+            if(error.response.status === 401 && !error.config.url.includes('/login')){
                 window.location.href = '/'
             }
             else if(error.response.status === 500){

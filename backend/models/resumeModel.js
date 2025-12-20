@@ -4,7 +4,8 @@ const resumeSchema = new mongoose.Schema({
     userId: {
         type: mongoose.Schema.Types.ObjectId,
         ref: 'User',
-        required: true
+        required: true,
+        index: true  // ✅ Index for faster user resume queries
     },
     title: {
         type: String,
